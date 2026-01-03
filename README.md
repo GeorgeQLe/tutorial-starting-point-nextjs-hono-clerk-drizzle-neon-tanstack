@@ -1,36 +1,92 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Next.js + Hono + Clerk + Drizzle + Neon + TanStack Query Starter
+
+A modern full-stack starter combining **Hono** (lightweight REST API) with **Clerk** (managed auth).
+
+## Learning Through Git History
+
+Each commit represents a step:
+
+```bash
+git log --oneline --reverse  # See all steps
+git show <commit-hash>        # View step details
+```
+
+## Tech Stack
+
+| Technology | Purpose |
+|------------|---------|
+| [Next.js 15](https://nextjs.org/) | React framework |
+| [Hono](https://hono.dev/) | Lightweight REST API |
+| [Clerk](https://clerk.com/) | Managed authentication |
+| [Drizzle ORM](https://orm.drizzle.team/) | Type-safe database |
+| [Neon](https://neon.tech/) | Serverless Postgres |
+| [TanStack Query](https://tanstack.com/query) | Data fetching |
+
+## Why Hono + Clerk?
+
+**Best of both worlds:**
+
+| Hono Benefits | Clerk Benefits |
+|---------------|----------------|
+| Lightweight (~14kb) | Pre-built UI components |
+| REST-style routes | OAuth in dashboard |
+| Edge-optimized | No local user tables |
+| Simple mental model | Managed sessions |
 
 ## Getting Started
 
-First, run the development server:
+1. Clone and install:
+   ```bash
+   git clone <repo-url>
+   npm install
+   ```
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+2. Configure Clerk at [dashboard.clerk.com](https://dashboard.clerk.com)
+
+3. Set up environment:
+   ```bash
+   cp .env.example .env.local
+   ```
+
+4. Push schema and run:
+   ```bash
+   npm run db:push
+   npm run dev
+   ```
+
+## Project Structure
+
+```
+src/
+├── app/
+│   ├── api/[[...route]]/  # Hono catch-all
+│   ├── sign-in/[[...sign-in]]/
+│   ├── sign-up/[[...sign-up]]/
+│   └── page.tsx
+├── components/
+│   ├── header.tsx         # Clerk components
+│   └── providers.tsx
+├── lib/
+│   ├── api/client.ts
+│   └── db/
+└── middleware.ts          # Clerk protection
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Tutorial Steps
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Step | Description |
+|------|-------------|
+| 1 | Environment variables (Clerk keys) |
+| 2 | Next.js + Tailwind + shadcn/ui |
+| 3 | Install dependencies |
+| 4 | Drizzle schema (app tables only) |
+| 5 | Clerk middleware |
+| 6 | Hono API with Clerk auth |
+| 7 | Providers (ClerkProvider) |
+| 8 | Sign-in/sign-up pages |
+| 9 | Home page |
+| 10 | Documentation |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## License
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+MIT
